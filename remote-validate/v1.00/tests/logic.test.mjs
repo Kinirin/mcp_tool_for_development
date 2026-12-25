@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {checkInput,validate} from "../src/logic.mjs";
+const path="developer/planning/0.3.8/build-release-platform-reconstruction.yaml",rootSchema="src/ptsip/schemas/plan/test.json",commit="a".repeat(40);
+const input={commit,path,rootSchema,schemas:[rootSchema]};
+test("reject traversal and mutable refs",()=>{assert.throws(()=>checkInput({...input,commit:"main"}));assert.throws(()=>checkInput({...input,schemas:["src/ptsip/schemas/plan/../x.json"]}));});
+const snapshot=content=>({commit,tree:"b".repeat(40),files:[{path,content},{path:rootSchema,content:JSON.stringify({type:"object",properties:{a:{type:"integer"}},required:["a"]})}]});
+test("valid document",()=>assert.equal(validate(input,snapshot("a: 1")).status,"PASS"));
+test("duplicate key",()=>assert.equal(validate(input,snapshot("a: 1\na: 2")).status,"FAIL"));
+test("invalid type",()=>assert.equal(validate(input,snapshot("a: text")).status,"FAIL"));
