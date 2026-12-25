@@ -1,0 +1,2 @@
+# Experimental remote validation
+Non-deployed research prototype. Public Kinirin/PTSIP only, exact commit and explicit schema list. No shell, GitHub writes, new credentials or paid resources. Workflow state persists public source bytes; retention and requester-bound status authorization must be reviewed before operational registration. Format assertions are disabled; full PTSIP schema compatibility and CPU limits are NOT_TESTED. Run npm install and npm test in this directory; npm run pack:local creates the package. No production integration or deployment approved.
