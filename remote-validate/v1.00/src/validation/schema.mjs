@@ -1,3 +1,4 @@
+import {readJson} from "./json.mjs";
 // Deliberately bounded interpreter for the PTSIP plan vocabulary, not a general JSON Schema implementation.
 const dialect="https://json-schema.org/draft/2020-12/schema";
 const allowed=new Set(["$schema","$id","$ref","title","description","version","type","properties","required","additionalProperties","items","prefixItems","pattern","enum","const","format"]);
@@ -33,7 +34,7 @@ export function compileCatalog(files,rootPath){
  if(own(s,"prefixItems")){if(!Array.isArray(s.prefixItems)||!s.prefixItems.length)throw Error("Invalid prefixItems");for(const v of s.prefixItems)inspect(v,base,depth+1);}
  }
  function resolve(ref,base){const id=new URL(ref,base).href;if(!catalog.has(id))throw Error("Unsupported or missing ref");return catalog.get(id);}
- for(const f of files){const id="https://snapshot.invalid/"+f.path;const s=JSON.parse(f.content);add(id,s);inspect(s,id);}
+ for(const f of files){const id="https://snapshot.invalid/"+f.path;const s=readJson(f.content);add(id,s);inspect(s,id);}
  for(const [r,b] of refs)resolve(r,b);
  const root=resolve("https://snapshot.invalid/"+rootPath,"https://snapshot.invalid/");
  return value=>{
