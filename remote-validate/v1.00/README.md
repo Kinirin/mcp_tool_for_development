@@ -1,2 +1,6 @@
-# Experimental remote validation
-Non-deployed research prototype. Public Kinirin/PTSIP only, exact commit and explicit schema list. No shell, GitHub writes, new credentials or paid resources. Workflow state persists public source bytes; retention and requester-bound status authorization must be reviewed before operational registration. Format assertions are disabled; full PTSIP schema compatibility and CPU limits are NOT_TESTED. Run npm install and npm test in this directory; npm run pack:local creates the package. No production integration or deployment approved.
+# Experimental remote validation 1.0.1
+Non-deployed research prototype. Public Kinirin/PTSIP only. Exact commit and explicit schema list. No shell, GitHub writes, new credentials or paid resources.
+The validator is a bounded interpreter for the inspected PTSIP plan vocabulary, not full Draft 2020-12. Unsupported keywords, references, patterns, formats and leap seconds block validation. No runtime code generation. Date-time assertions enabled for the supported subset.
+Per-file limit 256 KiB, aggregate raw limit 384 KiB, serialized snapshot limit 768 KiB. Public source bytes persist in Workflow step state; retention must be approved before deployment.
+Host must supply requester-bound access.bind(id) and access.authorize(id) callbacks using authenticated request context; absent callbacks block execution. No production authorization implementation yet. Workflow output status must be inspected even if platform status is complete.
+Run npm install --ignore-scripts --no-fund --no-audit, npm test, node --disallow-code-generation-from-strings --test tests/*.test.mjs, npm run pack:local. Real PTSIP, Worker CPU, runtime and retention NOT_TESTED. No production integration or deployment approved.
