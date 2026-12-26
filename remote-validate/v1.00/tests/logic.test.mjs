@@ -8,3 +8,8 @@ const snapshot=content=>({commit,tree:"b".repeat(40),files:[{path,content},{path
 test("valid document",()=>assert.equal(validate(input,snapshot("a: 1")).status,"PASS"));
 test("duplicate key",()=>assert.equal(validate(input,snapshot("a: 1\na: 2")).status,"FAIL"));
 test("invalid type",()=>assert.equal(validate(input,snapshot("a: text")).status,"FAIL"));
+
+test("unsupported keyword blocks",()=>{const s=snapshot("a: 1");s.files[1].content=JSON.stringify({unevaluatedProperties:false});assert.equal(validate(input,s).status,"BLOCKED");});
+test("optional short tuple",()=>{const s=snapshot("[]");s.files[1].content=JSON.stringify({type:"array",prefixItems:[{type:"string"}]});assert.equal(validate(input,s).status,"PASS");});
+test("invalid date",()=>{const s=snapshot('"2026-02-30T00:00:00Z"');s.files[1].content=JSON.stringify({type:"string",format:"date-time"});assert.equal(validate(input,s).status,"FAIL");});
+test("valid date",()=>{const s=snapshot('"2026-12-25T00:00:00Z"');s.files[1].content=JSON.stringify({type:"string",format:"date-time"});assert.equal(validate(input,s).status,"PASS");});
