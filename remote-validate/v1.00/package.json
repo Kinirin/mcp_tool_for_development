@@ -1,11 +1,12 @@
 {
   "name": "@kinirin/remote-validate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.mjs",
-    "./logic": "./src/logic.mjs"
+    "./logic": "./src/logic.mjs",
+    "./workflow": "./src/workflow.mjs"
   },
   "files": [
     "src"
@@ -15,8 +16,7 @@
     "pack:local": "npm pack --ignore-scripts"
   },
   "dependencies": {
-    "yaml": "2.8.1",
-    "ajv": "8.17.1"
+    "yaml": "2.8.1"
   },
   "peerDependencies": {
     "zod": "4.4.3",
